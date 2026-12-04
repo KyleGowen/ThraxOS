@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "packPath":  "C:\\Games\\ITGmania\\Songs\\Misc. Collected",
-    "generatedAt":  "2026-08-17T03:29:51.0549161Z",
+    "generatedAt":  "2026-08-17T07:06:22.0420846Z",
     "songs":  [
                   {
                       "songPath":  "[Prime Time] - Green Light (Chromeo Remix)",
@@ -24,12 +24,19 @@
                       "reason":  "Referenced banner is missing; a decodable banner-shaped fallback is available.",
                       "status":  "eligible",
                       "processedAt":  null,
-                      "lastAttemptedAt":  null,
+                      "lastAttemptedAt":  "2026-08-17T07:06:22.0040734Z",
                       "pendingAction":  null,
                       "previewPath":  null,
                       "previewSha256":  null,
                       "attemptHistory":  [
-
+                                             {
+                                                 "recordedAt":  "2026-08-17T07:06:22.0040734Z",
+                                                 "outcome":  "generation-failed",
+                                                 "note":  "Attempt 1 enlarged and re-typeset all three lines, changed their source-relative footprint, and invented a fully visible face and torso from the source\u0027s faint cropped scratch figure. Raw/normalized SHA-256: B5ADA74C77B419C981AAC06241CE88464DB13486E97AA0F992F298775E3FE629 / 407F68A9F9A017A7E497AD248E02D8D8304FCA0BF3EC2487D1B2758044EB9054. Attempt 2 used exact 836x328 layout reference SHA-256 A98ABB50194A242FD6AC95F4AD804CED5E7142FE9345225377AF951F459C7840 but again massively enlarged/repositioned the lettering and revealed/redrew a face and torso. Future restoration must preserve the compact three-line handwritten silhouettes, spacing, baselines, exact bounds, bright green texture, and only the original partial scratch-figure crop. No third generation or deterministic fallback was used.",
+                                                 "priorProcessedAt":  "2026-08-17T07:03:29.9967273Z",
+                                                 "discardedPreviewPath":  null,
+                                                 "discardedPreviewSha256":  null
+                                             }
                                          ],
                       "decisionHistory":  [
 

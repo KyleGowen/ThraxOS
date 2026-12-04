@@ -1,5 +1,24 @@
 # Facts
 
+## 2026-12-04 StepManiaX USB status
+
+- **Observed at 14:18 Pacific:** Windows reported four started interfaces for the StepManiaX USB device, including the game controller and USB serial port. `SMXConfig.exe` was installed and closed. The current pad settings were not read or changed.
+
+## 2026-12-04 The Starter Pack of Stamina 2 Series diagnosis
+
+- **Observed at 13:55 Pacific:** Both volumes are direct children of `C:\Games\ITGmania\Songs`. The ITGMania log shows the game attempts to load 41 songs from the original and 100 from the sequel. It falls back to default pack metadata for the sequel because its `Pack.ini` lacks `[Group]` and `Version`, so the existing `Series` line is ineffective. No live files were changed during diagnosis.
+
+## 2026-12-04 Zeskky's Bubbly Tech series
+
+- **Observed at 13:53 Pacific:** The original `Zeskky's Bubbly Tech` is installed in `C:\Games\ITGmania\Songs\Zeskky's Bubbly Tech` with 16 songs, 16 simfiles, 16 audio files, and 77 dance-single charts rated 1–12. Both releases have the publisher's `Series=Zeskky's` tag and contain 36 songs combined. In-game recognition is pending a song reload.
+
+## 2026-12-01 five owner-selected family pack installations
+
+- **Owner-confirmed:** Download and install recommendation P1-P5: Dr. Ulator's RxSteps - 2nd Dose; Zeskky's Bubbly Tech 2; The Ace Of Charts 2; Kerpa's Simfiles Playlist 5; Dr. Ulator's RxSteps - Spooky Symptoms.
+- **Observed at 22:05 Pacific:** All five are installed as independent folders under `C:\Games\ITGmania\Songs`, with respectively 153, 20, 20, 22, and 17 songs (232 total), 232 simfiles, and 989 dance-single charts. Meter ranges are respectively 2-11, 1-13, 1-14, 1-13, and 2-10. The main song root now has 80 pack directories; the separate roaming song root was unchanged.
+- **Observed:** Archive and extracted-tree Defender scans passed, all installed `#MUSIC` references resolve inside their song folders, and pre-existing pack content was preserved. One new P1 audio alias repairs the publisher's apostrophe mismatch in `Dont Stop Girlypop`: `Don't Stop Girlypop.ogg` is byte-identical to the retained original `Dont Stop Girlypop.ogg`; its simfile is unchanged. There are 233 audio files including that alias.
+- **Observed:** ITGMania remained closed. In-game recognition is pending the next owner-initiated launch or reload; no application was launched, reloaded, or restarted. Installation source ZIPs were deleted by the guarded installer. The two original ZIV ZIPs remain in the task-owned staging directory because automatic approval review blocked their cleanup.
+
 ## 2026-07-31 initial inventory
 
 - **Owner-confirmed:** The machine is named Thraximundar and is dedicated primarily to ITGMania with a StepManiaX stage.

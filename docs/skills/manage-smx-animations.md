@@ -18,7 +18,14 @@ $skill = '.agents/skills/manage-smx-animations'
 $helper = "$skill/scripts/smx_animation.py"
 python $helper validate "$skill/assets/blue-idle-pink-arrows.gif"
 python $helper recolor "$skill/assets/all-blue-idle.gif" .tmp/idle-accent.gif --panel up --panel left --panel right --panel down --accent '#CD2370'
+python "$skill/scripts/smx_starburst.py" .tmp/starbursts.gif --preview .tmp/starbursts-preview.gif
 ```
+
+### Centered starbursts
+
+The owner tested and approved a radial pulse after moving arrow highlights appeared as off-center blobs on the physical pad. The generator starts at the exact center LED of each 25-LED panel, expands through concentric rings, then fades at the outer LEDs. A dark-blue base stays visible throughout. Pink highlights distinguish Up, Down, Left, and Right, and the other five panels pulse blue. The generated device GIF and enlarged preview are separate files. Both use the same decoded 1,580 ms timeline, even if identical frames combine during GIF encoding.
+
+Pass `--base`, `--pulse`, and `--accent` as `'#RRGGBB'` to change the palette. Repeat `--accent-panel` for a different panel group, using names such as `up-left` or `center`. The default recreates the approved pattern without the source video or an existing GIF. For a new effect, check the preview for a distinct center, visible outward movement, and a clean fade into the next loop. The starburst generator never touches hardware or changes press feedback.
 
 ## Safety and verification
 

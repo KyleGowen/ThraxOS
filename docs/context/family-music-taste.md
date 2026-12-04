@@ -5,6 +5,7 @@ Assessed on 2026-08-01 and updated with owner-confirmed song selections on 2026-
 ## Recommendation policy
 
 - Obtain every player's current difficulty evidence dynamically through `get-player-skill-levels`; this file intentionally stores no numeric skill ranges.
+- Prefer charts whose meters use the ITG scale. When a candidate uses DDR X scale, label that scale prominently and warn that the displayed meters are not directly comparable to ITG meters or the dynamically inferred `stretchLevel`. Do not rank DDR X meters against an ITG stretch level without scale-aware evidence. If an approximate conversion is useful for initial screening, label it as a rough, chart-dependent estimate rather than a verified fit.
 - Keep dynamic difficulty evidence separate from musical taste. Played songs and scores do not establish preference.
 - Favor songs with nostalgia, memorable melodies, energetic tempo, and charts whose patterns express the music well.
 - Reject tracks with poor or inconsistent playback volume and badly shortened edits. A shorter edit is acceptable only when it sounds intentional and musically coherent.
