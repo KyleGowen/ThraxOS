@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manage StepManiaX Animations"
+  short_description: "Preview, recolor, and restore StepManiaX GIFs"
+  default_prompt: "Use $manage-smx-animations to preview a recolor of the current StepManiaX idle loop."

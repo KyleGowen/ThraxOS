@@ -1,0 +1,4 @@
+interface:
+  display_name: "Set StepManiaX Colors"
+  short_description: "Set StepManiaX press colors and underglow"
+  default_prompt: "Use $set-smx-colors to change the four arrow press colors on the StepManiaX pad."

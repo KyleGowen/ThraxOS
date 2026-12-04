@@ -1,5 +1,10 @@
 # Decisions
 
+## 2026-12-04 StepManiaX lighting skills
+
+- **Owner-confirmed:** Build and publish `set-smx-colors` and `manage-smx-animations` on ThraxOS `main`.
+- **Decision:** Use SMXConfig for live writes and offline helpers for validation, preparation, and readback. Treat solid press colors, underglow, idle GIF, and pressed GIF as distinct controls. Keep machine exports and raw visual references local. The two portable first-party presets contain only LED values and frame timing, and may be versioned with the animation skill.
+
 ## 2026-08-15 deferred hygiene follow-ups
 
 - **Owner-confirmed:** Defer inspection of the StepManiaX firmware, sensitivity setting, and physical modifications. Do not launch diagnostics or change stage settings without a later request and the existing approval boundary.
