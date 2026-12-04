@@ -1,5 +1,9 @@
 # Facts
 
+## 2026-12-04 approved StepManiaX lighting
+
+- **Owner-confirmed:** Keep the final outrun lighting on the Gen4 P2 stage. The [stage context](../docs/context/stepmaniax.md#approved-outrun-lighting) records the press palette, underglow, playback mode, and reproducible idle animation.
+
 ## 2026-12-04 StepManiaX USB status
 
 - **Observed at 14:18 Pacific:** Windows reported four started interfaces for the StepManiaX USB device, including the game controller and USB serial port. `SMXConfig.exe` was installed and closed. The current pad settings were not read or changed.

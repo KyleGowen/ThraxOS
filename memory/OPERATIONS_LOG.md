@@ -1,5 +1,36 @@
 # Operations log
 
+## 2026-12-04 - Enriched the Up and Down purple press color
+
+- **Owner-confirmed:** The previous purple shade was right but looked pale on the physical pad. Try a richer purple without making the flashes brighter.
+- **Observed at 15:36 Pacific:** Both arrows read back as `#1A0042`. Compared with `#14004D`, red increased by six, blue decreased by eleven, and green stayed zero. Left and Right remained `#CE2371`. Verified other exported settings, the underglow swatch, and the starburst GIF hash. The local baseline is `.tmp/smx-p2-before-rich-purple-20261204.smxcfg`.
+- **Owner-confirmed follow-up:** The final physical result looked good. Keep the configuration and record the [approved settings](../docs/context/stepmaniax.md#approved-outrun-lighting). Documentation was updated without another pad write.
+
+## 2026-12-04 - Darkened the blue-purple press feedback
+
+- **Owner-confirmed:** The previous step color looked like pale violet on the physical pad. Make Up and Down a darker, bluer purple.
+- **Observed at 15:27 Pacific:** Both target arrows read back as `#14004D`, down from `#26006B`. Left and Right remained pink `#CE2371`. Verified every other exported setting, the blue underglow swatch, and the starburst GIF hash. The local baseline is `.tmp/smx-p2-before-blue-purple-20261204.smxcfg`.
+
+## 2026-12-04 - Shifted Up and Down to a bluer deep violet
+
+- **Owner-confirmed:** The artwork-derived plum looked pink on the physical pad. Use a deeper purple for Up and Down.
+- **Observed at 15:19 Pacific:** The blue-dominant violet read back as `#26006B` on both target arrows. Left and Right remained `#CE2371`. Verified every other exported setting, the blue underglow, and the starburst GIF hash. The local baseline is `.tmp/smx-p2-before-deeper-violet-20261204.smxcfg`.
+
+## 2026-12-04 - Matched Up and Down press feedback to the outrun artwork
+
+- **Owner-confirmed:** Dim the matching Up and Down press colors further and use the supplied artwork as the color reference.
+- **Observed at 15:14 Pacific:** Sampled muted plum `#6B2362` from the darker right-side background and scaled it down for press feedback. Both arrows read back as `#44173E` from `#44163E`. Left and Right remain `#CE2371`. Verified all other exported settings, the blue underglow swatch, and the starburst GIF hash. The local baseline is `.tmp/smx-p2-before-artwork-plum-20261204.smxcfg`.
+
+## 2026-12-04 - Dimmed Up and Down press feedback
+
+- **Owner-confirmed:** The previous purple Up flash was distracting from the screen during play. Dim Up and Down to a matching darker purple.
+- **Observed at 15:12 Pacific:** Both press colors read back as `#501580`, approximately two-thirds of the previous RGB channel levels. Left and Right remain `#CE2371`. Verified every other exported setting, the blue underglow swatch, and the starburst GIF hash. The local baseline is `.tmp/smx-p2-before-dimmer-purple-20261204.smxcfg`.
+
+## 2026-12-04 - Set outrun purple press colors on Up and Down
+
+- **Owner-confirmed:** Set Up and Down to a deeper outrun purple while keeping the existing pink on Left and Right.
+- **Observed at 15:05 Pacific:** Used `set-smx-colors` with a compact SMXConfig preset for P2. Up and Down read back as `#7A20BF` from `#7A20BE`, and Left and Right stayed `#CE2371`. Compared the complete settings export after restoring Advanced view. Verified the blue underglow swatch and unchanged starburst GIF hash. The local baseline is `.tmp/smx-p2-before-outrun-purple-20261204.smxcfg`.
+
 ## 2026-12-04 - Installed StepManiaX starburst idle animation
 
 - **Owner-confirmed follow-up:** The physical starburst looked good. Requested a skill-only update. The offline generator reproduces the approved device GIF byte for byte and can render a preview without connecting to the pad.
