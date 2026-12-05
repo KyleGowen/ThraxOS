@@ -16,6 +16,12 @@ python $helper prepare .tmp/before.smxcfg .tmp/press-colors.smxcfg @colors
 python $helper verify .tmp/before.smxcfg .tmp/after.smxcfg @colors
 ```
 
+## Iterating on a color
+
+Retain the original `before.smxcfg` for rollback. In a continuous SMXConfig session with the same pad selected, a verified `after.smxcfg` can become the next `prepare` baseline. A reconnect, selection change, intervening settings edit, or uncertain continuity calls for a fresh export. Keep a distinct output file for every write and verify it before using it as the next baseline.
+
+Use a common RGB scale factor when the hue already works and the press flash is too bright. When the owner wants a richer hue, change the RGB mix in small steps and check a held press under normal room lighting. The artwork-derived plum looked pink on P2, while shifting the channel mix produced the approved `#1A0042` purple. An unchanged reference panel helps compare the actual LEDs. [Approved stage palette](../context/stepmaniax.md#approved-outrun-lighting)
+
 ## Safety and verification
 
 - The helper operates on local files. Apply through SMXConfig only when the user authorized the specific lighting change. Choose one controller if multiple are present and serialize edits to that pad.

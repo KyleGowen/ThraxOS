@@ -7,7 +7,7 @@ Canonical migration index for every project-local skill under `.agents/skills/`.
 | `thraxos` | Safe router, AgentOS inheritance and UI-design preflight, and operating contract for the host | [ThraxOS](thraxos.md) |
 | `start-dashboard` | Start and verify the Arcade Console locally or on an approved private LAN | [Start Dashboard](start-dashboard.md) |
 | `connect-controller` | Pair and map handheld menu controllers with verified song-wheel submenu behavior | [Connect Controller](connect-controller.md) |
-| `set-smx-colors` | Set solid StepManiaX press colors and underglow with verified readback | [Set StepManiaX Colors](set-smx-colors.md) |
+| `set-smx-colors` | Tune and verify solid StepManiaX press colors and underglow, including repeated adjustments | [Set StepManiaX Colors](set-smx-colors.md) |
 | `manage-smx-animations` | Generate centered starbursts and validate, recolor, install, and restore StepManiaX LED GIFs | [Manage StepManiaX Animations](manage-smx-animations.md) |
 | `add-pack` | Download, validate, scan, collision-check, and install packs | [Add Pack](add-pack.md) |
 | `add-song` | Resolve and safely install one song into `Misc. Collected`, then clean staging | [Add Song](add-song.md) |

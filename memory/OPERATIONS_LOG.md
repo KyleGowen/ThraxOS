@@ -1,5 +1,10 @@
 # Operations log
 
+## 2026-12-04 - Refined the StepManiaX color-tuning skill
+
+- **Owner-confirmed:** Capture faster iterations and guidance for tuning hue and brightness separately in `set-smx-colors`.
+- **Verified offline:** Reusing the prior verified readback reproduced the byte-identical preset for the approved rich purple. The skill retains the initial rollback export and verifies each write. No pad setting changed.
+
 ## 2026-12-04 - Enriched the Up and Down purple press color
 
 - **Owner-confirmed:** The previous purple shade was right but looked pale on the physical pad. Try a richer purple without making the flashes brighter.

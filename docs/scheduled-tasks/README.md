@@ -13,7 +13,7 @@ No other root-level Windows task was identified as part of ThraxOS. Standard Win
 
 `connect-controller` is an on-demand skill, not a scheduled task; it creates no Task Scheduler or Codex automation entry.
 
-StepManiaX lighting runs on demand. See [solid press colors and underglow](set-smx-colors.md) and [idle and pressed GIFs](manage-smx-animations.md) for the host setup, offline starburst previews, and upload verification.
+StepManiaX lighting runs on demand. See [solid press colors and underglow](set-smx-colors.md) and [idle and pressed GIFs](manage-smx-animations.md) for the host setup, iterative color tuning, offline starburst previews, and verification.
 
 `start-dashboard` is also on-demand. It starts the existing dashboard only with explicit approval and does not create, alter, or monitor a Windows Task Scheduler or Codex automation entry.
 
