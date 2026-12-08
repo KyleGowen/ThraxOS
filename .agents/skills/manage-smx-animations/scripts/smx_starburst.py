@@ -2,14 +2,13 @@
 
 import argparse
 from io import BytesIO
-from itertools import groupby
 from math import cos, exp, hypot, pi
 from pathlib import Path
 import re
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
-from smx_animation import PANELS, layout, read_gif
+from smx_animation import PANELS, frame_timeline, layout, read_gif, write_preview
 
 
 SIZE = (23, 24)
@@ -55,45 +54,23 @@ def make_frames(base, pulse, accent, accent_panels):
 def encode(frames):
     stream = BytesIO()
     frames[0].save(stream, format="GIF", save_all=True, append_images=frames[1:],
-                   duration=DELAYS, loop=0, disposal=1, optimize=False)
+                   duration=DELAYS, loop=0, disposal=1, interlace=False, optimize=False)
     stream.seek(0)
     decoded, delays, loop = read_gif(stream)
 
     # Pillow can merge adjacent identical images. Verify the displayed timeline.
-    expected = [(pixels, sum(delay for _, delay in group))
-                for pixels, group in groupby(zip(
-                    (frame.convert("RGBA").tobytes() for frame in frames), DELAYS,
-                ), key=lambda item: item[0])]
+    expected = frame_timeline((frame.convert("RGBA").tobytes() for frame in frames), DELAYS)
     actual = [(frame.tobytes(), delay) for frame, delay in zip(decoded, delays)]
     if actual != expected or loop != 0:
         raise ValueError("Encoding changed the starburst frames or timing")
     return stream.getvalue(), decoded, delays
 
 
-def write_preview(path, frames, delays):
-    stride, leds = layout(SIZE)
-    previews = []
-    for frame in frames:
-        preview = Image.new("RGB", (324, 324), (9, 12, 23))
-        draw = ImageDraw.Draw(preview)
-        for px, py in PANELS.values():
-            left, top = px * 108 + 4, py * 108 + 4
-            draw.rounded_rectangle((left, top, left + 100, top + 100), radius=9,
-                                   fill=(14, 18, 33), outline=(44, 54, 75), width=2)
-            for x, y in leds:
-                u, v = left + 14 + x * 12, top + 14 + y * 12
-                color = frame.getpixel((px * stride + x, py * stride + y))[:3]
-                draw.ellipse((u - 4, v - 4, u + 4, v + 4), fill=color)
-        previews.append(preview)
-    with path.open("xb") as handle:
-        previews[0].save(handle, format="GIF", save_all=True, append_images=previews[1:],
-                         duration=delays, loop=0, disposal=1, optimize=False)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New 23×24 device GIF")
     parser.add_argument("--preview", type=Path, help="New 324×324 animated review GIF")
+    parser.add_argument("--rotate-180", action="store_true", help="Rotate the preview only")
     parser.add_argument("--base", type=rgb, default="#000037", metavar="#RRGGBB")
     parser.add_argument("--pulse", type=rgb, default="#0000FF", metavar="#RRGGBB")
     parser.add_argument("--accent", type=rgb, default="#CD2370", metavar="#RRGGBB")
@@ -112,7 +89,7 @@ def main():
         with args.output.open("xb") as handle:
             handle.write(data)
         if args.preview:
-            write_preview(args.preview, decoded, delays)
+            write_preview(args.preview, decoded, delays, 0, rotate_180=args.rotate_180)
         print(f"Validated {len(decoded)} frames at 23×24, {sum(delays)} ms in the GIF")
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")

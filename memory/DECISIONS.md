@@ -1,9 +1,14 @@
 # Decisions
 
+## 2026-12-07 StepManiaX animation installs from PowerShell
+
+- **Owner-confirmed:** Use the terminal by default for authorized animation installs and saved-preset restores. Use desktop controls only when the owner explicitly requests that fallback.
+- **Decision:** Use the installed legacy vendor DLL with the verified 32-bit PowerShell path. Back up both cached slots and live configuration, upload the selected slot, and verify hardware settings from a fresh connection. A bundled underglow value can be applied as part of the requested preset. Route standalone solid color changes to the color skill.
+
 ## 2026-12-04 StepManiaX lighting skills
 
 - **Owner-confirmed:** Build and publish `set-smx-colors` and `manage-smx-animations` on ThraxOS `main`.
-- **Decision:** Use SMXConfig for live writes and offline helpers for validation, preparation, and readback. Treat solid press colors, underglow, idle GIF, and pressed GIF as distinct controls. Keep machine exports and raw visual references local. The two portable first-party presets contain only LED values and frame timing, and may be versioned with the animation skill.
+- **Decision:** Use SMXConfig for standalone solid color writes. Treat solid press colors, underglow, idle GIF, and pressed GIF as distinct controls. Keep machine exports and raw visual references local. The two portable first-party presets contain only LED values and frame timing, and may be versioned with the animation skill.
 
 ## 2026-08-15 deferred hygiene follow-ups
 

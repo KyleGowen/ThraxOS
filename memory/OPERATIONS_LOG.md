@@ -1,5 +1,145 @@
 # Operations log
 
+## 2026-12-07 - Made PowerShell the default for pad animation changes
+
+- **Owner-confirmed:** Use the command line for future animation installs and restores.
+- **Verified:** The reusable command prepared the saved GIFs through the installed SDK, rejected an interlaced GIF and a mismatched expected hash, and read P2 with a read-only connection. Simulated installs exercised idle and pressed slots, rollback handling, an interrupted upload, and settings verification. The skill validator and five animation tests passed. The live pad retained Large Flame with red underglow.
+
+## 2026-12-07 - Reinstalled Large Flame from PowerShell
+
+- **Owner-confirmed:** Restore the saved Large Flame preset on P2.
+- **Observed at 22:03 Pacific:** The 32-bit SDK reported 100% completion for the validated 32-frame idle GIF. The SMXConfig cache matched the saved GIF by SHA-256. A separate PowerShell session read back the original Large Flame configuration byte for byte, including red underglow, Panel Colors mode, and Light all panels. ITGMania was closed and SMXConfig stayed open. The prior Starburst GIF and pad configuration are backed up under `.tmp/smx-cli-flame-20261207/`. Physical playback remains for the owner to confirm.
+
+## 2026-12-07 - Restored Blue Outrun Starburst from PowerShell
+
+- **Owner-confirmed:** Test a terminal-only upload by restoring the saved Blue Outrun theme on P2.
+- **Observed at 21:52 Pacific:** Firmware 5 accepted the validated Starburst idle upload through the installed 32-bit SMX SDK build `2020-04-03-01`. The SDK reported 100% completion without a logged retry or connection error. The SMXConfig cached idle GIF matched the saved Starburst hash `AD6B88EFEB2625DFA048160FA2B3381858A89E8F95879B3B280C07E470C6D0C1`.
+- **Verified:** A second PowerShell process read back blue underglow and the expected full configuration, with only the strip RGB changed from the baseline. Panel Colors and Light all panels stayed enabled. ITGMania was closed and SMXConfig kept running throughout. The prior idle GIF and config backup are in `.tmp/smx-cli-outrun-20261207/`. Physical animation playback remains for the owner to confirm.
+
+## 2026-12-07 - Added the legacy interlace check and shared pad preview
+
+- **Owner-confirmed:** Implement the interlace check and shared preview renderer in the StepManiaX animation skill.
+- **Verified offline:** The validator rejects the archived eggplant GIF that scrambled on the stage and identifies interlacing in later frames. Both device exporters specify non-interlaced encoding. The shared preview covers both supported LED layouts, models panel gaps, and offers a preview-only 180° rotation for the owner's view. Verified the encoded preview colors and displayed timeline.
+- **Observed:** The five regression checks and Skill Creator validation passed. Reproduced the approved Starburst device GIF byte for byte, rendered the corrected eggplant and saved large flame, and checked both bundled presets and the recolor path. The live idle GIF hash still matched large flame.
+
+## 2026-12-07 - Packaged the approved large flame preset
+
+- **Owner-confirmed:** The flame animation and pure-red underglow look good together. Package them as a saved pad setting.
+- **Verified at 20:39 Pacific:** Saved `%APPDATA%\StepManiaX\Presets\large flame.zip` with the active idle GIF, matching SMXConfig export, manifest specifying `#FF0000` underglow, and restore instructions. Checked all four archive entries against their local source hashes.
+
+## 2026-12-07 - Changed large flame underglow to pure red
+
+- **Owner-confirmed:** Use pure red for the **large flame** underglow.
+- **Observed at 20:34 Pacific:** SMXConfig showed the P2 underglow swatch at hue 0° (`#FF0000`). Updated the local preset manifest to match. The live idle GIF and the fresh exported settings matched the preset copies byte for byte. The prior reddish-orange manifest is backed up at `.tmp/smx-large-flame-red-20261207/before-preset.json`.
+
+## 2026-12-07 - Paired large flame with reddish-orange underglow
+
+- **Owner-confirmed:** Package the **large flame** animation with reddish-orange underglow.
+- **Observed at 20:32 Pacific:** Set the P2 underglow swatch in SMXConfig, verified hue 18.82° (`#FF5000` at the legacy picker's full intensity), and updated the local **large flame** manifest to match. The current idle GIF and exported panel settings matched the preset copies byte for byte. The previous blue manifest is backed up at `.tmp/smx-large-flame-underglow-20261207/before-preset.json`.
+
+## 2026-12-07 - Saved the large flame lighting preset
+
+- **Owner-confirmed:** Save the current nighttime lighting as **large flame**.
+- **Observed at 20:25 Pacific:** Created the local preset at `%APPDATA%\StepManiaX\Presets\large flame`. Its GIF matches the live warm-palette idle loop byte for byte. The current SMXConfig settings export matches the approved press palette export, and separate UI checks confirmed **Panel Colors**, blue underglow, and **Light all panels**. The manifest records the settings and both file hashes.
+
+## 2026-12-07 - Removed white palette defaults from the Candle idle loop
+
+- **Owner-observed:** The narrower flame looked good on the physical stage, with occasional bright white LEDs on the right side.
+- **Verified offline:** The installed source GIF contained only opaque warm colors and black. The legacy uploader initializes unfilled hardware palette entries to white. The revised GIF supplies all 15 valid opaque entries on each panel, leaving no white default in the uploaded palettes. At the uploader's RGB scaling, all original LED values match except 11 formerly off samples that now use the minimum nonzero red command. All 32 non-interlaced frames and the 5.6-second timing were verified.
+- **Observed at 20:19 Pacific:** P2 completed the upload and the saved GIF matched SHA-256 `865D28AEF051726102D92AED3BE76BAE9C1A3B372FB218F53FB4B03FB0893773`. Restored Panel Colors mode. The previous version is backed up at `.tmp/smx-night-fire/before-warm-palette-idle.gif`. Whether the physical white flashes have stopped remains unverified.
+
+## 2026-12-07 - Narrowed and reinstalled the full-pad Candle
+
+- **Owner-observed:** The installed flame was too wide and bright. Reduce its width by 33% from the installed version and reinstall it.
+- **Verified offline:** Narrowed the flame about its moving centerline before LED sampling. The 32-frame, 5.6-second GIF has 31.4% less duration-weighted aggregate RGB drive than the wider file. This metric compares the LED commands, and the perceived brightness awaits a physical check.
+- **Observed at 20:14 Pacific:** SMXConfig completed the P2 upload and saved idle GIF SHA-256 `1EF9A13792AA918ABCCB7310095C197AC561C7016517E5051B651060743571FE`. Restored Panel Colors mode and checked the swatches. Backed up the wider GIF at `.tmp/smx-night-fire/before-narrow-candle-idle.gif`.
+
+## 2026-12-07 - Installed the wider full-pad Candle idle loop
+
+- **Owner-confirmed:** Install the approved 25%-wider Candle preview on P2.
+- **Observed at 20:11 Pacific:** SMXConfig completed the upload and its saved idle GIF matched SHA-256 `0AB4F044E242DB23017824756266953F0939F1F2A546929E0A5D117A1F76E399`. Restored Panel Colors mode and checked the press color and underglow swatches. The previous blue Outrun Starburst GIF is backed up at `.tmp/smx-night-fire/before-candle-idle.gif`. Physical appearance has not been observed remotely.
+
+## 2026-12-07 - Widened the full-pad Candle by 25%
+
+- **Owner-confirmed:** The full-pad Candle preview looked good. Widen the flame by 25%.
+- **Verified offline:** Stretched the flame horizontally about its moving centerline before sampling the Gen4 LEDs. The resulting `.tmp/smx-night-fire/candle-full-pad-wider-25-idle.gif` has 32 distinct non-interlaced frames over 5.6 seconds. The animated preview matches the device GIF's LED values and timing.
+
+## 2026-12-07 - Scaled Candle to a full-pad preview
+
+- **Owner-confirmed:** Prefer Candle and enlarge it to span the pad.
+- **Verified offline:** Built the non-interlaced `.tmp/smx-night-fire/candle-full-pad-idle.gif` with 32 distinct frames over the original 5.6-second timeline. The flame occupies all three rows, with the top corners active briefly as the tip leans. Kept the outer body dim red and the inner core warm amber. The enlarged preview was verified against the encoded LED values and delays.
+
+## 2026-12-07 - Previewed three warm nighttime idle loops
+
+- **Owner-confirmed:** Preview three animated fire options in soft reds, oranges, and yellows using the full frame allowance and accounting for the gaps between the LED clusters.
+- **Verified offline:** Created Candle, Hearth, and Campfire in `.tmp/smx-night-fire/`. Each 23×24 device GIF uses 32 distinct non-interlaced frames over 5.6 seconds. Verified each preview's frame delays and LED colors against the exported GIF. The live idle file still matched the approved Outrun Starburst hash at verification.
+
+## 2026-12-06 - Removed jAAAmes Originals
+
+- **Owner-confirmed:** Delete the full `jAAAmes Originals` pack and all 63 songs.
+- **Observed at 12:30 Pacific:** Verified 63 song folders with simfiles before sending the pack to the Windows Recycle Bin. Verified the original path `C:\Games\ITGmania\Songs\jAAAmes Originals` was absent and the recycled folder contained all 63 song folders. In-game recognition awaits the next launch or song reload.
+
+## 2026-12-06 - Restored the saved blue Outrun preset
+
+- **Owner-confirmed:** Return P2 to the approved blue Outrun lighting after the snake loop.
+- **Observed at 11:37 Pacific:** SMXConfig completed the idle upload. The installed Starburst GIF matched SHA-256 `AD6B88EFEB2625DFA048160FA2B3381858A89E8F95879B3B280C07E470C6D0C1`, and the fresh export matched the approved Outrun settings byte for byte. Verified Panel Colors mode, blue underglow, and Light all panels in SMXConfig. The snake GIF is backed up at `.tmp/smx-restore-outrun-20261206/before-idle.gif`.
+
+## 2026-12-05 - Installed the eight-LED snake loop
+
+- **Owner-confirmed:** Install the verified 16-second snake GIF as P2's idle animation.
+- **Observed at 19:39 Pacific:** SMXConfig completed the upload, and its saved idle GIF matched SHA-256 `2D87332CEBC252D82D4DF28F81B3E66C8596E0C1380EFABEB31E22F0D7508216`. Restored Panel Colors mode and verified the press and underglow swatches. The prior Link GIF is backed up at `.tmp/smx-snake/before-idle.gif`. Physical playback has not been observed remotely.
+
+## 2026-12-05 - Created an eight-LED snake animation
+
+- **Owner-confirmed:** Create a long GIF of a one-LED-wide, eight-LED-long snake following an irregular path around the pad.
+- **Verified offline:** Built `.tmp/smx-snake/snake-idle.gif`, a non-interlaced 23×24 device GIF with 32 frames and a 16-second loop. The head advances to a neighboring LED each frame, including at the loop seam, and the route visits all nine panels. Every frame lights exactly eight LEDs. The enlarged preview matches the source LED values and frame delays. This was file-only work.
+
+## 2026-12-05 - Installed the slowed Link running loop
+
+- **Owner-confirmed:** Install the exact Link loop shown in the preview. Validated two non-interlaced 23×24 frames at 300 ms each, three times the original GIF delays.
+- **Observed at 09:53 Pacific:** SMXConfig completed the P2 idle upload, and the saved GIF matched SHA-256 `E5B13933896EAFC4FC16DC06016BFE00E4FE49A6CF5BE070AE3556C5D42CEF21`. Restored Panel Colors mode and checked the press and underglow swatches. The previous blue Outrun idle GIF is backed up at `.tmp/smx-slow-gif-preview/before-idle.gif`. Physical playback has not been observed remotely.
+
+## 2026-12-04 - Restored the saved blue Outrun preset
+
+- **Owner-confirmed:** Return P2 to the saved blue Outrun lighting from before the eggplant and character trials.
+- **Observed at 20:46 Pacific:** SMXConfig completed the idle-slot upload. The installed starburst GIF matched the pre-experiment backup at SHA-256 `AD6B88EFEB2625DFA048160FA2B3381858A89E8F95879B3B280C07E470C6D0C1`. Restored Panel Colors mode, verified blue underglow and Light all panels in SMXConfig, and confirmed the exported settings matched the approved rich-purple Outrun settings byte for byte. The immediately prior mask GIF is backed up at `.tmp/smx-restore-outrun/before-idle.gif`.
+
+## 2026-12-04 - Installed the animated hood and mask idle pattern
+
+- **Owner-confirmed:** Try an animated Shy Guy motif after both Mario running layouts proved hard to recognize on the physical pad.
+- **Verified offline:** Designed an original red hood and light mask with a blink and a wink. Verified a five-frame, 2,880 ms non-interlaced GIF that keeps the face within the center LED cluster and the other eight panels black.
+- **Observed at 20:43 Pacific:** SMXConfig completed the P2 upload and saved idle GIF SHA-256 `002FDCACEEE3F92DF7B632C05CCF58FE36296E2B311A155A5149C3DF0A6B9D4F`. Restored Panel Colors mode. The four-panel Mario GIF is backed up at `.tmp/smx-hooded-mask/before-idle.gif`. Physical playback has not been observed remotely.
+
+## 2026-12-04 - Tried the Mario running loop on the lower-right four panels
+
+- **Owner-observed:** The full-pad Mario animation was hard to recognize. The owner suggested shrinking it to the lower-right four panels.
+- **Verified offline:** Tested alternate positions of the panel gaps relative to the sprite. Chose a layout that concentrates most of the hat and face in the upper-right cluster and puts the horizontal gap near the neck. Verified that only the selected four panels have lit pixels across the three non-interlaced, 80 ms frames.
+- **Observed at 20:36 Pacific:** SMXConfig completed the P2 upload and the saved idle GIF matched SHA-256 `2883925E0AADCA71A576ABB64634E58DBF29176443CFA82763030F3D4EA1D9EF`. Restored Panel Colors mode. The full-pad GIF is backed up at `.tmp/smx-running/four-panels/before-idle.gif`.
+- **Owner-observed follow-up:** The four-panel Mario loop was still hard to recognize on the stage. Shortlisted NES characters with one large signature feature per LED cluster and simple motions that remain legible across dark gaps.
+
+## 2026-12-04 - Installed the Mario running idle loop
+
+- **Owner-confirmed:** Adapt the supplied Mario running GIF to the StepManiaX pad's idle LEDs.
+- **Verified offline:** Cropped the transparent margins using one crop for all three source poses. Mapped the source colors to the Gen4 LEDs, used opaque black outside the sprite, and applied the 180° orientation established by the owner's earlier stage photo. Verified three distinct 23×24 frames, 80 ms per frame, and non-interlaced encoding throughout.
+- **Observed at 20:33 Pacific:** SMXConfig completed the P2 upload and its saved idle GIF matched SHA-256 `4CE03FB9672C1A9960CA7D760FBDE7C2D71C674D4F8D543DA4F9318821F9D4ED`. Restored Panel Colors mode and verified the press and underglow swatches. The eggplant GIF is backed up locally at `.tmp/smx-running/before-idle.gif`. Physical playback has not been observed remotely.
+
+## 2026-12-04 - Corrected scrambled StepManiaX idle GIF rows
+
+- **Owner-observed:** The eggplant LEDs looked jumbled. The owner's photo showed green in unexpected panel rows and uneven purple rows.
+- **Verified offline:** Both eggplant GIFs were interlaced. The legacy decoder reads compressed scanlines without undoing interlacing. Emulating the decoder and rotating its output 180° reproduced the panel and row positions in the photo. Re-encoded without interlacing and rotated the LED raster 180° to match the owner's view, retaining the separate loop-marker row.
+- **Observed at 19:55 Pacific:** P2 completed the corrected upload. SMXConfig's saved idle GIF matched SHA-256 `F931D3FABB38603D2FB08FB2D5CB671A09DCA3F00B32613351AB64FD3F8A5F46`. Restored Panel Colors mode and verified the press and underglow swatches. The corrected physical appearance awaits owner verification.
+
+## 2026-12-04 - Revised the StepManiaX eggplant idle pattern
+
+- **Owner-observed:** The first eggplant pattern looked wrong on the physical pad.
+- **Inferred:** The first preview understated the gaps between LED clusters. Reworked the purple silhouette and green cap on a grid with spacing estimated from the stage photo.
+- **Observed at 19:42 Pacific:** P2 stored the revised idle GIF, which matched SHA-256 `13C4BA392AD92575E142565D082EE8DD040B9EAA33741AAC49B97BA8ADB0519C`. The decoded pattern uses all nine panels, with opaque black outside the shape. Restored Panel Colors mode. Both the first eggplant GIF and the original starburst GIF are backed up locally. The revised physical appearance awaits owner verification.
+
+## 2026-12-04 - Installed the StepManiaX eggplant idle pattern
+
+- **Owner-confirmed:** Set the P2 resting lights to one large eggplant emoji across the whole pad, with background LEDs off.
+- **Observed at 19:37 Pacific:** SMXConfig completed the P2 idle upload. The saved single-frame 23×24 GIF matched SHA-256 `3427C50FA6E858157AC11BB67AD0131C4BA07AAFC4B1C9A04828C94FDE6DA87D`. Decoding verified that the eggplant spans all nine panels and the background is opaque RGB black. Returned to Panel Colors mode and verified the press and underglow swatches. The previous idle GIF is backed up at `.tmp/smx-eggplant/before-idle.gif`. Physical appearance remains unverified.
+
 ## 2026-12-04 - Refined the StepManiaX color-tuning skill
 
 - **Owner-confirmed:** Capture faster iterations and guidance for tuning hue and brightness separately in `set-smx-colors`.

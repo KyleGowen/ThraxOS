@@ -19,6 +19,34 @@ Sanitized copies of the three photographs are retained under [`docs/evidence/ste
 
 The firmware revision, selected sensitivity, and enabled sensor mask remain unconfirmed. Illuminated corner panels prove lighting is installed but do not by themselves prove that pressure sensors are installed and enabled in those corners. Do not infer firmware or sensor enablement from the shared Arduino vendor/product identifier.
 
+## Current idle lighting
+
+On December 7, 2026, the owner requested a return to [Large Flame](#saved-large-flame-preset) after the terminal test with Blue Outrun Starburst. The 32-bit StepManiaX SDK reported the P2 idle upload complete. The cached idle GIF matched the saved Flame by SHA-256, and a fresh SDK session read back the original Large Flame configuration byte for byte, including red underglow and Panel Colors mode. SMXConfig stayed open during the restore. Physical playback awaits owner verification.
+
+Follow the [PowerShell workflow](../skills/manage-smx-animations.md#install-or-restore-from-powershell) for future authorized animation changes.
+
+## Large Flame tuning
+
+On December 7, 2026, the owner approved the narrower full-pad Candle on the physical stage and reported occasional bright white LEDs on the right. The GIF pixels contained warm colors. The legacy upload code initializes unused palette slots to white, so the revised GIF fills all 15 slots on each panel with warm or off values. The loop retains 32 frames over 5.6 seconds. SMXConfig confirmed the P2 upload, and the stage is in **Panel Colors** mode. The approved animation and its settings were saved as [large flame](#saved-large-flame-preset).
+
+## Saved large flame preset
+
+The owner named this nighttime P2 lighting preset **large flame** on December 7, 2026, and selected pure red underglow (`#FF0000`). Its local folder is `%APPDATA%\StepManiaX\Presets\large flame`. It contains the byte-verified idle GIF `large flame.gif`, the SMXConfig export `large flame.smxcfg`, and `preset.json` with the hashes, press colors, underglow, and **Panel Colors** mode. For a lighting-only restore, load the GIF into the idle slot, then verify the mode, press colors, and underglow against the manifest. The settings export can serve as a readback reference when preparing a color-only preset.
+
+After the owner approved the physical look, the GIF, settings export, manifest, and restore instructions were bundled into `%APPDATA%\StepManiaX\Presets\large flame.zip`. Each archive entry matched its source file byte for byte.
+
+## Earlier hood and mask preset
+
+The original red hood and light mask blink and wink in a 2,880 ms GIF loop confined to the center panel. The GIF is stored locally at `.tmp/smx-hooded-mask/hooded-mask-idle.gif`.
+
+## Earlier Mario running presets
+
+On December 4, 2026, the owner asked to adapt a three-frame Mario running GIF as the P2 idle loop. The owner found the full-pad version hard to recognize and suggested using only the lower-right four panels. That version uses Center, Right, Down, and Down-Right as viewed in the owner's stage photo. The upper-right cluster holds most of the hat and face, and the horizontal gap falls near the neck. It retains the source colors and 80 ms GIF delays, with the LEDs off outside the sprite. The owner found both versions hard to recognize in person. The four-panel GIF is at `.tmp/smx-running/four-panels/running-idle.gif`, and the full-pad version is at `.tmp/smx-running/running-idle.gif`.
+
+## Earlier eggplant preset
+
+On December 4, 2026, the owner requested one static eggplant emoji across all nine panels, with the LEDs off outside the shape. The owner's photo showed scrambled rows. The legacy GIF decoder ignores interlacing, so the GIF was re-encoded with interlacing disabled. The photo also showed that the imported raster needs a 180° rotation for the owner's view. SMXConfig completed the corrected idle-slot upload on P2 and saved the verified GIF. The stage is in **Panel Colors** mode for solid press feedback. The corrected GIF is kept locally at `.tmp/smx-eggplant/revision-2/eggplant-idle-stage.gif`, and the starburst rollback is at `.tmp/smx-eggplant/before-idle.gif`. [Legacy GIF decoder](https://github.com/steprevolution/stepmaniax-sdk/blob/2020-04-03-01/sdk/Windows/SMXGif.cpp#L402-L488)
+
 ## Approved outrun lighting
 
 The owner approved this setup on December 4, 2026. The Gen4 stage is in **Panel Colors** mode with **Light all panels** enabled. The idle GIF handles the moving effect, and a press lights the full panel in its stored step color.

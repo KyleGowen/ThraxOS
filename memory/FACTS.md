@@ -1,5 +1,9 @@
 # Facts
 
+## 2026-12-07 StepManiaX animation SDK terminal probe
+
+- **Observed:** The installed 32-bit `SMX.dll` reports build `2020-04-03-01` and exports `SMX_LightsUpload_BeginUpload`. A noninteractive 32-bit PowerShell process successfully prepared the P2 idle upload from the cached `released.gif`, which matched the saved `large flame.gif` by SHA-256. The probe did not start the SDK device connection or upload to the pad. [Vendor animation API](https://github.com/steprevolution/stepmaniax-sdk/blob/2020-04-03-01/sdk/Windows/SMXPanelAnimation.h#L35-L50)
+
 ## 2026-12-04 approved StepManiaX lighting
 
 - **Owner-confirmed:** Keep the final outrun lighting on the Gen4 P2 stage. The [stage context](../docs/context/stepmaniax.md#approved-outrun-lighting) records the press palette, underglow, playback mode, and reproducible idle animation.

@@ -8,7 +8,7 @@ Canonical migration index for every project-local skill under `.agents/skills/`.
 | `start-dashboard` | Start and verify the Arcade Console locally or on an approved private LAN | [Start Dashboard](start-dashboard.md) |
 | `connect-controller` | Pair and map handheld menu controllers with verified song-wheel submenu behavior | [Connect Controller](connect-controller.md) |
 | `set-smx-colors` | Tune and verify solid StepManiaX press colors and underglow, including repeated adjustments | [Set StepManiaX Colors](set-smx-colors.md) |
-| `manage-smx-animations` | Generate centered starbursts and validate, recolor, install, and restore StepManiaX LED GIFs | [Manage StepManiaX Animations](manage-smx-animations.md) |
+| `manage-smx-animations` | Validate and preview StepManiaX GIFs, then install or restore a saved preset from PowerShell | [Manage StepManiaX Animations](manage-smx-animations.md) |
 | `add-pack` | Download, validate, scan, collision-check, and install packs | [Add Pack](add-pack.md) |
 | `add-song` | Resolve and safely install one song into `Misc. Collected`, then clean staging | [Add Song](add-song.md) |
 | `find-singles` | Find up to 10 family-fit individual songs with live-library deduplication | [Find Singles](find-singles.md) |
